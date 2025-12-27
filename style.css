@@ -1,0 +1,261 @@
+/* --- CÀI ĐẶT CHUNG --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Cuộn trang mượt mà khi bấm menu */
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Phông chữ hiện đại */
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* --- MENU (HEADER) --- */
+header {
+    background-color: #2c3e50;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Đảm bảo menu luôn nổi lên trên cùng */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f1c40f;
+}
+
+nav ul li a i {
+    margin-right: 8px; /* Khoảng cách giữa icon và chữ */
+}
+
+/* --- PHẦN GIỚI THIỆU --- */
+#gioi-thieu {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+}
+
+#gioi-thieu img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+#gioi-thieu h1 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* --- PHẦN KỸ NĂNG --- */
+#ky-nang {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#ky-nang h2, #du-an h2 {
+    color: #333;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.tag {
+    display: inline-block;
+    background-color: white;
+    color: #2c3e50;
+    padding: 10px 25px;
+    margin: 8px;
+    border-radius: 50px;
+    font-weight: 500;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, background-color 0.2s;
+    cursor: default;
+}
+
+.tag:hover {
+    background-color: #3498db;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* --- PHẦN DỰ ÁN (PROJECTS) --- */
+#du-an {
+    padding: 60px 20px;
+    background-color: #ecf0f1;
+}
+
+.danh-sach-du-an {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.the-du-an {
+    background: white;
+    width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.the-du-an:hover {
+    transform: translateY(-10px);
+}
+
+.the-du-an img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.noi-dung-the {
+    padding: 25px;
+    text-align: center;
+}
+
+.noi-dung-the h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.noi-dung-the p {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+}
+
+.nut-xem {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+    border: 2px solid #3498db;
+    padding: 8px 25px;
+    border-radius: 25px;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.nut-xem:hover {
+    background-color: #3498db;
+    color: white;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+footer p {
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.nut-bam {
+    background-color: #e74c3c;
+    color: white;
+    text-decoration: none;
+    padding: 15px 50px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.2s;
+    border-bottom: 5px solid #c0392b;
+}
+
+.nut-bam:hover {
+    background-color: #ff6b6b;
+    transform: translateY(3px);
+    border-bottom: 2px solid #c0392b;
+}
+
+.ban-quyen {
+    margin-top: 60px;
+    font-size: 14px;
+    opacity: 0.5;
+}
+/* --- RESPONSIVE: GIAO DIỆN ĐIỆN THOẠI --- */
+@media (max-width: 768px) {
+    
+    /* 1. Menu: Chuyển từ hàng ngang thành hàng dọc */
+    nav ul {
+        flex-direction: column; /* Xếp dọc */
+        padding: 0;
+    }
+
+    nav ul li {
+        margin: 10px 0; /* Cách nhau theo chiều dọc */
+    }
+
+    /* 2. Dự án: Xếp chồng lên nhau thay vì nằm ngang */
+    .danh-sach-du-an {
+        flex-direction: column;
+        align-items: center; /* Căn giữa */
+    }
+
+    /* 3. Phần giới thiệu: Chữ to quá thì cho nhỏ lại chút */
+    #gioi-thieu h1 {
+        font-size: 28px;
+    }
+    
+    /* 4. Footer: Giảm padding cho đỡ tốn diện tích */
+    footer {
+        padding: 40px 20px;
+    }
+}
+/* --- NÚT BACK TO TOP --- */
+#btnLenDau {
+    display: none; /* Mặc định ẩn đi (chỉ hiện khi cuộn xuống) */
+    position: fixed; /* Cố định vị trí, không chạy theo khi cuộn */
+    bottom: 20px; /* Cách đáy 20px */
+    right: 30px; /* Cách bên phải 30px */
+    z-index: 99; /* Đảm bảo nó nổi lên trên tất cả mọi thứ */
+    border: none;
+    outline: none;
+    background-color: #e74c3c; /* Màu đỏ cùng tông với web */
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 10px; /* Bo tròn nhẹ */
+    font-size: 18px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#btnLenDau:hover {
+    background-color: #333; /* Đổi màu khi di chuột */
+    transform: translateY(-3px); /* Bay lên nhẹ */
+}
